@@ -42,8 +42,8 @@ You can also use the Live Server extension in Visual Studio Code for easier test
 - **Ayush Kumar Singh**  
   Registration No.: 12612151
 
-- **Rudra Pratap Chouhan**
-  Registration No.: 12611475
+- **Rudra Pratap Chouhan** 
+- Registration No.: 12611475
 
 - **G14**  
   College Web Development Project
