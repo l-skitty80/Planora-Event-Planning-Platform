@@ -43,7 +43,7 @@ You can also use the Live Server extension in Visual Studio Code for easier test
   Registration No.: 12612151
 
 - **Rudra Pratap Chouhan** 
-- Registration No.: 12611475
+  Registration No.: 12611475
 
 - **G14**  
   College Web Development Project
