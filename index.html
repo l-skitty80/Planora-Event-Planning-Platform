@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planora | Event Planning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <h1>Planora</h1>
+            <p>Event Planning Platform</p>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-section="dashboard">Dashboard</button>
+                <button class="nav-link" data-section="events">Events</button>
+                <button class="nav-link" data-section="budget">Budget</button>
+                <button class="nav-link" data-section="tasks">Tasks</button>
+                <button class="nav-link" data-section="guests">Guests</button>
+                <button class="nav-link" data-section="vendors">Vendors</button>
+                <button class="nav-link" data-section="schedule">Schedule</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="page-section active-section" id="dashboard">
+                <div class="page-heading">
+                    <h2>Dashboard</h2>
+                    <p>Welcome to your event planning workspace.</p>
+                </div>
+
+                <div class="summary-cards">
+                    <article class="summary-card"><h3>Total Events</h3><p id="total-events">0</p></article>
+                    <article class="summary-card"><h3>Upcoming Events</h3><p id="upcoming-events">0</p></article>
+                    <article class="summary-card"><h3>Completed Events</h3><p id="completed-events">0</p></article>
+                    <article class="summary-card"><h3>Pending Tasks</h3><p id="pending-tasks">0</p></article>
+                </div>
+
+                <div class="content-card">
+                    <h3>Upcoming Events</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Status</th></tr></thead>
+                            <tbody id="dashboard-events"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Pending Tasks</h3>
+                    <ul class="task-list" id="dashboard-tasks"></ul>
+                </div>
+            </section>
+
+            <section class="page-section" id="events">
+                <div class="page-heading"><h2>Events</h2><p>Add and manage all your events.</p></div>
+
+                <div class="content-card">
+                    <h3>Add Event</h3>
+                    <form id="event-form" class="form-grid">
+                        <input type="hidden" id="event-id">
+
+                        <div><label for="event-name">Event Name</label><input type="text" id="event-name" required></div>
+                        <div><label for="event-category">Category</label>
+                            <select id="event-category" required>
+                                <option value="">Select category</option>
+                                <option>College</option><option>Personal</option>
+                                <option>Workshop</option><option>Sports</option><option>Other</option>
+                            </select>
+                        </div>
+                        <div><label for="event-date">Date</label><input type="date" id="event-date" required></div>
+                        <div><label for="event-location">Location</label><input type="text" id="event-location" required></div>
+                        <div><label for="event-attendees">Expected Attendees</label><input type="number" id="event-attendees" min="1"></div>
+                        <div><label for="event-budget">Estimated Budget (₹)</label><input type="number" id="event-budget" min="0"></div>
+                        <div><label for="event-status">Status</label>
+                            <select id="event-status"><option>Planning</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select>
+                        </div>
+                        <div class="full-width"><label for="event-description">Description</label><textarea id="event-description" rows="3"></textarea></div>
+                        <div class="full-width"><button class="primary-button" type="submit">Save Event</button><button class="secondary-button" type="reset">Clear</button></div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-title-row"><h3>Event List</h3><input type="search" id="event-search" placeholder="Search event name"></div>
+                    <div class="filter-row">
+                        <select id="category-filter"><option value="">All Categories</option><option>College</option><option>Personal</option><option>Workshop</option><option>Sports</option><option>Other</option></select>
+                        <select id="status-filter"><option value="">All Statuses</option><option>Planning</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select>
+                    </div>
+                    <div class="table-container">
+                        <table><thead><tr><th>Name</th><th>Category</th><th>Date</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody id="event-table"></tbody></table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="budget">
+                <div class="page-heading"><h2>Budget</h2><p>Track estimated and actual expenses.</p></div>
+
+                <div class="content-card">
+                    <h3>Add Expense</h3>
+                    <form id="expense-form" class="form-grid">
+                        <div><label for="expense-name">Expense Name</label><input type="text" id="expense-name" required></div>
+                        <div><label for="expense-event">Related Event</label><select id="expense-event" required></select></div>
+                        <div><label for="estimated-amount">Estimated Amount (₹)</label><input type="number" id="estimated-amount" min="0" required></div>
+                        <div><label for="actual-amount">Actual Amount (₹)</label><input type="number" id="actual-amount" min="0" required></div>
+                        <div class="full-width"><button class="primary-button" type="submit">Add Expense</button></div>
+                    </form>
+                </div>
+
+                <div class="summary-cards three-cards">
+                    <article class="summary-card"><h3>Total Estimated</h3><p id="estimated-total">₹0</p></article>
+                    <article class="summary-card"><h3>Total Actual</h3><p id="actual-total">₹0</p></article>
+                    <article class="summary-card"><h3>Remaining Budget</h3><p id="remaining-budget">₹0</p></article>
+                </div>
+
+                <div class="content-card">
+                    <h3>Expense List</h3>
+                    <div class="table-container">
+                        <table><thead><tr><th>Expense</th><th>Event</th><th>Estimated</th><th>Actual</th><th>Action</th></tr></thead><tbody id="expense-table"></tbody></table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="tasks">
+                <div class="page-heading"><h2>Tasks</h2><p>Keep event work organised.</p></div>
+
+                <div class="content-card">
+                    <h3>Add Task</h3>
+                    <form id="task-form" class="form-grid">
+                        <div><label for="task-name">Task Name</label><input type="text" id="task-name" required></div>
+                        <div><label for="task-person">Assigned To</label><input type="text" id="task-person" required></div>
+                        <div><label for="task-event">Related Event</label><select id="task-event" required></select></div>
+                        <div><label for="task-date">Due Date</label><input type="date" id="task-date" required></div>
+                        <div><label for="task-status">Status</label><select id="task-status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+                        <div class="full-width"><button class="primary-button" type="submit">Add Task</button></div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h3>Task List</h3>
+                    <div class="table-container">
+                        <table><thead><tr><th>Task</th><th>Assigned To</th><th>Event</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="task-table"></tbody></table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="guests">
+                <div class="page-heading"><h2>Guests</h2><p>Manage guest details and RSVP status.</p></div>
+
+                <div class="content-card">
+                    <h3>Add Guest</h3>
+                    <form id="guest-form" class="form-grid">
+                        <div><label for="guest-name">Guest Name</label><input type="text" id="guest-name" required></div>
+                        <div><label for="guest-contact">Contact Information</label><input type="text" id="guest-contact" required></div>
+                        <div><label for="guest-event">Related Event</label><select id="guest-event" required></select></div>
+                        <div><label for="guest-rsvp">RSVP Status</label><select id="guest-rsvp"><option>Pending</option><option>Confirmed</option><option>Declined</option></select></div>
+                        <div class="full-width"><button class="primary-button" type="submit">Add Guest</button></div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h3>Guest List</h3>
+                    <div class="table-container">
+                        <table><thead><tr><th>Name</th><th>Contact</th><th>Event</th><th>RSVP</th><th>Action</th></tr></thead><tbody id="guest-table"></tbody></table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="vendors">
+                <div class="page-heading"><h2>Vendors</h2><p>Store vendor and booking details.</p></div>
+
+                <div class="content-card">
+                    <h3>Add Vendor</h3>
+                    <form id="vendor-form" class="form-grid">
+                        <div><label for="vendor-name">Vendor Name</label><input type="text" id="vendor-name" required></div>
+                        <div><label for="vendor-service">Service</label>
+                            <select id="vendor-service"><option>Catering</option><option>Decoration</option><option>Photography</option><option>Venue</option><option>Equipment</option><option>Other</option></select>
+                        </div>
+                        <div><label for="vendor-contact">Contact Information</label><input type="text" id="vendor-contact" required></div>
+                        <div><label for="vendor-cost">Cost (₹)</label><input type="number" id="vendor-cost" min="0" required></div>
+                        <div><label for="vendor-event">Related Event</label><select id="vendor-event" required></select></div>
+                        <div><label for="vendor-status">Booking Status</label><select id="vendor-status"><option>Not Booked</option><option>Booked</option><option>Cancelled</option></select></div>
+                        <div class="full-width"><button class="primary-button" type="submit">Add Vendor</button></div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h3>Vendor List</h3>
+                    <div class="table-container">
+                        <table><thead><tr><th>Name</th><th>Service</th><th>Contact</th><th>Cost</th><th>Event</th><th>Status</th><th>Action</th></tr></thead><tbody id="vendor-table"></tbody></table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="schedule">
+                <div class="page-heading"><h2>Schedule</h2><p>Plan activities for each event.</p></div>
+
+                <div class="content-card">
+                    <h3>Add Schedule Item</h3>
+                    <form id="schedule-form" class="form-grid">
+                        <div><label for="schedule-name">Activity Name</label><input type="text" id="schedule-name" required></div>
+                        <div><label for="schedule-event">Related Event</label><select id="schedule-event" required></select></div>
+                        <div><label for="schedule-date">Date</label><input type="date" id="schedule-date" required></div>
+                        <div><label for="schedule-location">Location / Notes</label><input type="text" id="schedule-location" required></div>
+                        <div><label for="schedule-start">Start Time</label><input type="time" id="schedule-start" required></div>
+                        <div><label for="schedule-end">End Time</label><input type="time" id="schedule-end" required></div>
+                        <div class="full-width"><button class="primary-button" type="submit">Add Schedule Item</button></div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h3>Schedule List</h3>
+                    <div class="table-container">
+                        <table><thead><tr><th>Activity</th><th>Event</th><th>Date</th><th>Start</th><th>End</th><th>Location</th><th>Action</th></tr></thead><tbody id="schedule-table"></tbody></table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

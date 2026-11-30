@@ -1,0 +1,289 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    padding: 28px 18px;
+    background: #172554;
+}
+
+.sidebar h1 {
+    color: white;
+    font-size: 28px;
+}
+
+.sidebar p {
+    margin: 6px 0 32px;
+    color: #bfdbfe;
+    font-size: 13px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    border: 0;
+    border-radius: 6px;
+    padding: 12px;
+    background: transparent;
+    color: #dbeafe;
+    cursor: pointer;
+    font-size: 15px;
+    text-align: left;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+}
+
+.main-content {
+    flex: 1;
+    padding: 32px;
+}
+
+.page-section {
+    display: none;
+}
+
+.active-section {
+    display: block;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h2 {
+    margin-bottom: 7px;
+    font-size: 27px;
+}
+
+.page-heading p,
+.summary-card h3,
+.empty-message {
+    color: #64748b;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.three-cards {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.summary-card,
+.content-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.summary-card {
+    padding: 19px;
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.summary-card p {
+    margin-top: 12px;
+    color: #2563eb;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.content-card {
+    margin-bottom: 22px;
+    padding: 22px;
+}
+
+.content-card h3 {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.primary-button,
+.secondary-button,
+.edit-button,
+.delete-button {
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.primary-button,
+.edit-button {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-button:hover,
+.edit-button:hover {
+    background: #1d4ed8;
+}
+
+.secondary-button {
+    margin-left: 8px;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.card-title-row,
+.filter-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.card-title-row input,
+.filter-row select {
+    max-width: 220px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    color: #475569;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+@media (max-width: 900px) {
+    .summary-cards,
+    .three-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .app-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar p {
+        margin-bottom: 15px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        white-space: nowrap;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .summary-cards,
+    .three-cards,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-title-row,
+    .filter-row {
+        flex-direction: column;
+    }
+
+    .card-title-row input,
+    .filter-row select {
+        max-width: none;
+    }
+}
