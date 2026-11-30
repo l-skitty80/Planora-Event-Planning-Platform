@@ -34,6 +34,20 @@ This project was created as a beginner-friendly college project. The code uses b
 
 You can also use the Live Server extension in Visual Studio Code for easier testing.
 
+## Team Members
+
+- **Jaan Nisar Shaikh**  
+  Registration No.: 12612521
+
+- **Ayush Kumar Singh**  
+  Registration No.: 12612151
+
+- **Rudra Pratap Chouhan**
+  Registration No.: 12611475
+
+- **G14**  
+  College Web Development Project
+
 ## Project Files
 
 ```
